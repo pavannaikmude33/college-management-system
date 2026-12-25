@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: head('My Fees')}"></head>
+<body><div class="layout">
+  <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+  <main class="main">
+    <div th:replace="~{fragments/layout :: topbar('My Fees')}"></div>
+    <div th:replace="~{fragments/layout :: flash}"></div>
+
+    <div class="cards">
+      <div class="card"><div class="num" th:text="'₹' + ${totalFee}">0</div><div class="lbl">Total Fee (up to current semester)</div></div>
+      <div class="card"><div class="num" th:text="'₹' + ${totalPaid}">0</div><div class="lbl">Paid</div></div>
+      <div class="card"><div class="num" th:text="'₹' + ${pendingFee}">0</div><div class="lbl">Pending Amount</div></div>
+    </div>
+    <div class="panel"><h2>Fee Structures</h2>
+      <table><thead><tr><th>Course</th><th>Semester</th><th>Amount</th><th>Due Date</th><th>Description</th></tr></thead><tbody>
+      <tr th:each="f : ${feeStructures}"><td th:text="${f.course.name}"></td><td th:text="${f.semester}"></td>
+      <td th:text="'₹' + ${f.amount}"></td><td th:text="${f.dueDate}"></td><td th:text="${f.description}"></td></tr>
+      </tbody></table><p th:if="${#lists.isEmpty(feeStructures)}">No fee structure set for your course/semester yet.</p></div>
+    <div class="panel"><h2>Payment History</h2>
+      <table><thead><tr><th>Date</th><th>Amount</th><th>Mode</th><th>Reference</th><th>Status</th></tr></thead><tbody>
+      <tr th:each="p : ${payments}"><td th:text="${p.paymentDate}"></td><td th:text="'₹' + ${p.amountPaid}"></td>
+      <td th:text="${p.paymentMode}"></td><td th:text="${p.transactionRef}"></td>
+      <td><span class="badge green" th:text="${p.status}"></span></td></tr></tbody></table>
+      <p th:if="${#lists.isEmpty(payments)}">No payments recorded yet. Please pay at the college office / admin records your payment.</p></div>
+
+  </main></div>
+<script th:src="@{/js/app.js}"></script>
+</body></html>

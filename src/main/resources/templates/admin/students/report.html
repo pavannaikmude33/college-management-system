@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: head('Student Report')}"></head>
+<body>
+<div class="layout">
+  <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+  <main class="main">
+    <div th:replace="~{fragments/layout :: topbar('Student Report')}"></div>
+    <div th:replace="~{fragments/layout :: flash}"></div>
+
+    <div class="panel"><h2 th:text="${student.fullName} + ' (' + ${student.rollNumber} + ')'"></h2>
+      <p><b>Department:</b> <span th:text="${student.department.name}"></span> ·
+         <b>Course:</b> <span th:text="${student.course.name}"></span> ·
+         <b>Semester:</b> <span th:text="${student.semester}"></span> ·
+         <b>Email:</b> <span th:text="${student.email}"></span> ·
+         <b>Phone:</b> <span th:text="${student.phone}"></span></p>
+      <button class="btn secondary no-print" onclick="window.print()">Print Report</button>
+      <a class="btn secondary no-print" th:href="@{/admin/students}">Back to Students</a>
+    </div>
+    <div class="cards">
+      <div class="card"><div class="num" th:text="${attendancePercent} + '%'">0%</div><div class="lbl">Overall Attendance</div></div>
+      <div class="card"><div class="num" th:text="'₹' + ${totalFee}">0</div><div class="lbl">Total Fee</div></div>
+      <div class="card"><div class="num" th:text="'₹' + ${totalPaid}">0</div><div class="lbl">Paid</div></div>
+      <div class="card"><div class="num" th:text="'₹' + ${pendingFee}">0</div><div class="lbl">Pending</div></div>
+    </div>
+    <div class="panel"><h2>Subject-wise Attendance</h2>
+      <table><thead><tr><th>Subject</th><th>Attendance %</th></tr></thead><tbody>
+      <tr th:each="e : ${subjectWise}"><td th:text="${e.key}"></td><td th:text="${e.value} + '%'"></td></tr>
+      </tbody></table><p th:if="${#maps.isEmpty(subjectWise)}">No attendance records yet.</p></div>
+    <div class="panel"><h2>Examination Results</h2>
+      <table><thead><tr><th>Examination</th><th>Subject</th><th>Marks</th><th>Grade</th></tr></thead><tbody>
+      <tr th:each="r : ${results}"><td th:text="${r.examination.name}"></td><td th:text="${r.subject.name}"></td>
+      <td th:text="${r.marksObtained} + ' / ' + ${r.examination.maxMarks}"></td><td><span class="badge" th:text="${r.grade}"></span></td></tr>
+      </tbody></table><p th:if="${#lists.isEmpty(results)}">No results yet.</p></div>
+    <div class="panel"><h2>Fee Payments</h2>
+      <table><thead><tr><th>Date</th><th>Amount</th><th>Mode</th><th>Reference</th><th>Status</th></tr></thead><tbody>
+      <tr th:each="p : ${payments}"><td th:text="${p.paymentDate}"></td><td th:text="'₹' + ${p.amountPaid}"></td>
+      <td th:text="${p.paymentMode}"></td><td th:text="${p.transactionRef}"></td><td th:text="${p.status}"></td></tr>
+      </tbody></table><p th:if="${#lists.isEmpty(payments)}">No payments yet.</p></div>
+
+  </main>
+</div>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

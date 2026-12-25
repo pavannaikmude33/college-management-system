@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: head('Examinations')}"></head>
+<body>
+<div class="layout">
+  <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+  <main class="main">
+    <div th:replace="~{fragments/layout :: topbar('Examinations')}"></div>
+    <div th:replace="~{fragments/layout :: flash}"></div>
+
+    <div class="panel">
+      <div class="toolbar">
+        <input type="search" placeholder="Search table..." data-search="dataTable">
+        <span class="spacer"></span>
+        <a class="btn" th:href="@{/admin/examinations/new}">+ Add Examination</a>
+      </div>
+      <div class="table-wrap"><table id="dataTable"><thead><tr><th>Name</th><th>Type</th><th>Course</th><th>Semester</th><th>Start</th><th>End</th><th>Max Marks</th><th>Actions</th></tr></thead>
+      <tbody>
+<tr th:each="e : ${examinations}"><td th:text="${e.name}"></td><td th:text="${e.examType}"></td><td th:text="${e.course.name}"></td><td th:text="${e.semester}"></td><td th:text="${e.startDate}"></td><td th:text="${e.endDate}"></td><td th:text="${e.maxMarks}"></td><td><a class="btn secondary small" th:href="@{/admin/examinations/{id}/edit(id=${e.id})}">Edit</a>
+      <form class="inline" th:action="@{/admin/examinations/{id}/delete(id=${e.id})}" method="post" onsubmit="return confirmDelete(this,'this examination')">
+      <button class="btn danger small" type="submit">Delete</button></form></td></tr>
+      </tbody></table></div>
+      <p th:if="${#lists.isEmpty(examinations)}">No records yet. Click "+ Add Examination" to add one.</p>
+    </div>
+  </main>
+</div>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

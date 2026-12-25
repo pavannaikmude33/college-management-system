@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: head('Fee Structure')}"></head>
+<body>
+<div class="layout">
+  <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+  <main class="main">
+    <div th:replace="~{fragments/layout :: topbar('Fee Structure')}"></div>
+    <div th:replace="~{fragments/layout :: flash}"></div>
+
+    <div class="panel">
+      <form th:object="${fee}" th:action="@{/admin/fees/save}" method="post">
+        <input type="hidden" th:field="*{id}">
+        <div class="row">
+<div class="field"><label>Course</label><select th:field="*{course.id}">
+      <option th:each="o : ${courses}" th:value="${o.id}" th:text="${o.name}"></option></select>
+      <div class="err" th:if="${#fields.hasErrors('course.id')}" th:errors="*{course.id}"></div></div><div class="field"><label>Semester</label><input type="number" th:field="*{semester}" >
+      <div class="err" th:if="${#fields.hasErrors('semester')}" th:errors="*{semester}"></div></div><div class="field"><label>Amount (₹)</label><input type="number" th:field="*{amount}" step="0.01">
+      <div class="err" th:if="${#fields.hasErrors('amount')}" th:errors="*{amount}"></div></div><div class="field"><label>Due Date</label><input type="date" th:field="*{dueDate}" >
+      <div class="err" th:if="${#fields.hasErrors('dueDate')}" th:errors="*{dueDate}"></div></div><div class="field"><label>Description</label><input type="text" th:field="*{description}" >
+      <div class="err" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></div></div>
+        </div>
+        <button class="btn" type="submit">Save</button>
+        <a class="btn secondary" th:href="@{/admin/fees}">Cancel</a>
+      </form>
+    </div>
+  </main>
+</div>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

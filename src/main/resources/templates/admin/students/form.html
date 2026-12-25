@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: head('Student Admission / Edit')}"></head>
+<body>
+<div class="layout">
+  <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+  <main class="main">
+    <div th:replace="~{fragments/layout :: topbar('Student Admission / Edit')}"></div>
+    <div th:replace="~{fragments/layout :: flash}"></div>
+
+    <div class="panel">
+      <form th:object="${studentForm}" th:action="@{/admin/students/save}" method="post">
+        <input type="hidden" th:field="*{id}">
+        <div class="row">
+<div class="field"><label>Username (login)</label><input type="text" th:field="*{username}" >
+      <div class="err" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></div></div><div class="field"><label>Password (min 6; blank = keep existing on edit)</label><input type="password" th:field="*{password}" >
+      <div class="err" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div></div><div class="field"><label>Roll Number</label><input type="text" th:field="*{rollNumber}" >
+      <div class="err" th:if="${#fields.hasErrors('rollNumber')}" th:errors="*{rollNumber}"></div></div><div class="field"><label>First Name</label><input type="text" th:field="*{firstName}" >
+      <div class="err" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></div></div><div class="field"><label>Last Name</label><input type="text" th:field="*{lastName}" >
+      <div class="err" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></div></div><div class="field"><label>Email</label><input type="email" th:field="*{email}" >
+      <div class="err" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div></div><div class="field"><label>Phone</label><input type="text" th:field="*{phone}" >
+      <div class="err" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></div></div><div class="field"><label>Gender</label><input type="text" th:field="*{gender}" >
+      <div class="err" th:if="${#fields.hasErrors('gender')}" th:errors="*{gender}"></div></div><div class="field"><label>Date of Birth</label><input type="date" th:field="*{dateOfBirth}" >
+      <div class="err" th:if="${#fields.hasErrors('dateOfBirth')}" th:errors="*{dateOfBirth}"></div></div><div class="field"><label>Admission Date</label><input type="date" th:field="*{admissionDate}" >
+      <div class="err" th:if="${#fields.hasErrors('admissionDate')}" th:errors="*{admissionDate}"></div></div><div class="field"><label>Semester</label><input type="number" th:field="*{semester}" >
+      <div class="err" th:if="${#fields.hasErrors('semester')}" th:errors="*{semester}"></div></div><div class="field"><label>Status (ACTIVE/INACTIVE)</label><input type="text" th:field="*{status}" >
+      <div class="err" th:if="${#fields.hasErrors('status')}" th:errors="*{status}"></div></div><div class="field"><label>Department</label><select th:field="*{departmentId}">
+      <option th:each="o : ${departments}" th:value="${o.id}" th:text="${o.name}"></option></select>
+      <div class="err" th:if="${#fields.hasErrors('departmentId')}" th:errors="*{departmentId}"></div></div><div class="field"><label>Course</label><select th:field="*{courseId}">
+      <option th:each="o : ${courses}" th:value="${o.id}" th:text="${o.name}"></option></select>
+      <div class="err" th:if="${#fields.hasErrors('courseId')}" th:errors="*{courseId}"></div></div><div class="field"><label>Address</label><input type="text" th:field="*{address}" >
+      <div class="err" th:if="${#fields.hasErrors('address')}" th:errors="*{address}"></div></div>
+        </div>
+        <button class="btn" type="submit">Save</button>
+        <a class="btn secondary" th:href="@{/admin/students}">Cancel</a>
+      </form>
+    </div>
+  </main>
+</div>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

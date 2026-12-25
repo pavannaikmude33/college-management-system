@@ -1,0 +1,56 @@
+{
+  "info": {
+    "name": "College Management System API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Session-authenticated APIs. First POST /login (form) in browser/Postman to get JSESSIONID cookie, then call APIs."
+  },
+  "item": [
+    {
+      "name": "Login (form)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/login",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "username",
+              "value": "admin"
+            },
+            {
+              "key": "password",
+              "value": "admin123"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Dashboard Stats",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/stats"
+      }
+    },
+    {
+      "name": "List / Search Students (ADMIN/FACULTY)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/students?q=pavan"
+      }
+    },
+    {
+      "name": "Announcements",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/announcements"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ]
+}

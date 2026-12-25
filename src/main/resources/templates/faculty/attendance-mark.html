@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: head('Mark Attendance')}"></head>
+<body><div class="layout">
+  <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+  <main class="main">
+    <div th:replace="~{fragments/layout :: topbar('Mark Attendance')}"></div>
+    <div th:replace="~{fragments/layout :: flash}"></div>
+
+    <div class="panel">
+      <form class="toolbar" th:action="@{/faculty/attendance/mark}" method="get">
+        <select name="subjectId" required><option value="">Select subject</option>
+          <option th:each="s : ${subjects}" th:value="${s.id}" th:text="${s.name}" th:selected="${subjectId == s.id}"></option></select>
+        <input type="date" name="date" th:value="${date}" required>
+        <button class="btn secondary" type="submit">Load Students</button></form>
+      <form th:if="${students != null}" th:action="@{/faculty/attendance/mark}" method="post">
+        <input type="hidden" name="subjectId" th:value="${subjectId}">
+        <input type="hidden" name="date" th:value="${date}">
+        <div class="table-wrap"><table><thead><tr><th>Roll No</th><th>Student</th><th>Status</th></tr></thead>
+        <tbody><tr th:each="s : ${students}"><td th:text="${s.rollNumber}"></td><td th:text="${s.fullName}"></td>
+        <td><input type="hidden" name="studentIds" th:value="${s.id}">
+          <select name="statuses"><option th:each="st : ${statuses}" th:value="${st}" th:text="${st}"></option></select></td>
+        </tr></tbody></table></div>
+        <p th:if="${#lists.isEmpty(students)}">No students enrolled in this subject.</p>
+        <button class="btn" type="submit" th:if="${!#lists.isEmpty(students)}">Save Attendance</button>
+      </form>
+    </div>
+
+  </main></div>
+<script th:src="@{/js/app.js}"></script>
+</body></html>

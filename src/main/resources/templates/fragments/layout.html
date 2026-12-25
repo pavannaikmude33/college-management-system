@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:fragment="head(title)">
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${title} + ' | College Management System'">College Management System</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<aside class="sidebar" th:fragment="sidebar">
+  <div class="logo">College Management<small>Admin · Faculty · Student</small></div>
+  <div class="role" th:text="${navRole} + ' Panel'">Panel</div>
+  <nav>
+        <a th:if="${navRole=='ADMIN'}" th:href="@{/admin/dashboard}">Dashboard</a>
+        <a th:if="${navRole=='ADMIN'}" th:href="@{/admin/students}">Students</a>
+        <a th:if="${navRole=='ADMIN'}" th:href="@{/admin/faculty}">Faculty</a>
+        <a th:if="${navRole=='ADMIN'}" th:href="@{/admin/departments}">Departments</a>
+        <a th:if="${navRole=='ADMIN'}" th:href="@{/admin/courses}">Courses</a>
+        <a th:if="${navRole=='ADMIN'}" th:href="@{/admin/subjects}">Subjects & Faculty Assignment</a>
+        <a th:if="${navRole=='ADMIN'}" th:href="@{/admin/attendance}">Attendance</a>
+        <a th:if="${navRole=='ADMIN'}" th:href="@{/admin/examinations}">Examinations</a>
+        <a th:if="${navRole=='ADMIN'}" th:href="@{/admin/results}">Results</a>
+        <a th:if="${navRole=='ADMIN'}" th:href="@{/admin/fees}">Fee Structures</a>
+        <a th:if="${navRole=='ADMIN'}" th:href="@{/admin/fee-payments}">Fee Payments</a>
+        <a th:if="${navRole=='ADMIN'}" th:href="@{/admin/timetable}">Timetable</a>
+        <a th:if="${navRole=='ADMIN'}" th:href="@{/admin/announcements}">Announcements</a>
+        <a th:if="${navRole=='ADMIN'}" th:href="@{/admin/reports}">Reports</a>
+        <a th:if="${navRole=='FACULTY'}" th:href="@{/faculty/dashboard}">Dashboard</a>
+        <a th:if="${navRole=='FACULTY'}" th:href="@{/faculty/subjects}">My Subjects</a>
+        <a th:if="${navRole=='FACULTY'}" th:href="@{/faculty/students}">Student Lists</a>
+        <a th:if="${navRole=='FACULTY'}" th:href="@{/faculty/attendance/mark}">Mark Attendance</a>
+        <a th:if="${navRole=='FACULTY'}" th:href="@{/faculty/attendance}">Attendance Records</a>
+        <a th:if="${navRole=='FACULTY'}" th:href="@{/faculty/marks}">Upload Marks</a>
+        <a th:if="${navRole=='FACULTY'}" th:href="@{/faculty/performance}">Student Performance</a>
+        <a th:if="${navRole=='FACULTY'}" th:href="@{/faculty/timetable}">Timetable</a>
+        <a th:if="${navRole=='FACULTY'}" th:href="@{/faculty/announcements}">Announcements</a>
+        <a th:if="${navRole=='STUDENT'}" th:href="@{/student/dashboard}">Dashboard</a>
+        <a th:if="${navRole=='STUDENT'}" th:href="@{/student/profile}">My Profile</a>
+        <a th:if="${navRole=='STUDENT'}" th:href="@{/student/attendance}">My Attendance</a>
+        <a th:if="${navRole=='STUDENT'}" th:href="@{/student/results}">My Results</a>
+        <a th:if="${navRole=='STUDENT'}" th:href="@{/student/timetable}">Timetable</a>
+        <a th:if="${navRole=='STUDENT'}" th:href="@{/student/fees}">My Fees</a>
+        <a th:if="${navRole=='STUDENT'}" th:href="@{/student/announcements}">Announcements</a>
+  </nav>
+</aside>
+<div class="topbar" th:fragment="topbar(title)">
+  <button class="menu-btn" type="button" aria-label="Menu">&#9776;</button>
+  <h1 th:text="${title}">Title</h1>
+  <div class="userbox">
+    <span>Logged in as <b th:text="${currentUsername}">user</b></span>
+    <form th:action="@{/logout}" method="post" class="inline">
+      <button class="btn secondary small" type="submit">Logout</button>
+    </form>
+  </div>
+</div>
+<div th:fragment="flash">
+  <div class="alert success" th:if="${success}" th:text="${success}"></div>
+  <div class="alert error" th:if="${error}" th:text="${error}"></div>
+</div>
+</body>
+</html>

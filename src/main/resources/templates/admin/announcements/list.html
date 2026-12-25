@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: head('Announcements')}"></head>
+<body>
+<div class="layout">
+  <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+  <main class="main">
+    <div th:replace="~{fragments/layout :: topbar('Announcements')}"></div>
+    <div th:replace="~{fragments/layout :: flash}"></div>
+
+    <div class="panel">
+      <div class="toolbar">
+        <input type="search" placeholder="Search table..." data-search="dataTable">
+        <span class="spacer"></span>
+        <a class="btn" th:href="@{/admin/announcements/new}">+ New Announcement</a>
+      </div>
+      <div class="table-wrap"><table id="dataTable"><thead><tr><th>Title</th><th>Target</th><th>Date</th><th>Active</th><th>Actions</th></tr></thead>
+      <tbody>
+<tr th:each="a : ${announcements}"><td><b th:text="${a.title}"></b><br><span th:text="${a.content}" style="color:var(--muted)"></span></td><td th:text="${a.targetRole}"></td><td th:text="${a.createdDate}"></td><td th:text="${a.active}"></td><td><a class="btn secondary small" th:href="@{/admin/announcements/{id}/edit(id=${a.id})}">Edit</a>
+      <form class="inline" th:action="@{/admin/announcements/{id}/delete(id=${a.id})}" method="post" onsubmit="return confirmDelete(this,'this announcement')">
+      <button class="btn danger small" type="submit">Delete</button></form></td></tr>
+      </tbody></table></div>
+      <p th:if="${#lists.isEmpty(announcements)}">No records yet. Click "+ New Announcement" to add one.</p>
+    </div>
+  </main>
+</div>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

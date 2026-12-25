@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: head('Timetable Entry')}"></head>
+<body>
+<div class="layout">
+  <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+  <main class="main">
+    <div th:replace="~{fragments/layout :: topbar('Timetable Entry')}"></div>
+    <div th:replace="~{fragments/layout :: flash}"></div>
+
+    <div class="panel">
+      <form th:object="${entry}" th:action="@{/admin/timetable/save}" method="post">
+        <input type="hidden" th:field="*{id}">
+        <div class="row">
+<div class="field"><label>Day of Week</label><select th:field="*{dayOfWeek}">
+       <option value="MONDAY">Monday</option><option value="TUESDAY">Tuesday</option><option value="WEDNESDAY">Wednesday</option>
+       <option value="THURSDAY">Thursday</option><option value="FRIDAY">Friday</option><option value="SATURDAY">Saturday</option></select></div><div class="field"><label>Start Time</label><input type="time" th:field="*{startTime}" >
+      <div class="err" th:if="${#fields.hasErrors('startTime')}" th:errors="*{startTime}"></div></div><div class="field"><label>End Time</label><input type="time" th:field="*{endTime}" >
+      <div class="err" th:if="${#fields.hasErrors('endTime')}" th:errors="*{endTime}"></div></div><div class="field"><label>Room</label><input type="text" th:field="*{room}" >
+      <div class="err" th:if="${#fields.hasErrors('room')}" th:errors="*{room}"></div></div><div class="field"><label>Subject</label><select th:field="*{subject.id}">
+      <option th:each="o : ${subjects}" th:value="${o.id}" th:text="${o.name}"></option></select>
+      <div class="err" th:if="${#fields.hasErrors('subject.id')}" th:errors="*{subject.id}"></div></div><div class="field"><label>Faculty</label><select th:field="*{faculty.id}"><option value="">-- Subject faculty --</option>
+      <option th:each="o : ${facultyList}" th:value="${o.id}" th:text="${o.fullName}"></option></select>
+      <div class="err" th:if="${#fields.hasErrors('faculty.id')}" th:errors="*{faculty.id}"></div></div><div class="field"><label>Course</label><select th:field="*{course.id}">
+      <option th:each="o : ${courses}" th:value="${o.id}" th:text="${o.name}"></option></select>
+      <div class="err" th:if="${#fields.hasErrors('course.id')}" th:errors="*{course.id}"></div></div>
+        </div>
+        <button class="btn" type="submit">Save</button>
+        <a class="btn secondary" th:href="@{/admin/timetable}">Cancel</a>
+      </form>
+    </div>
+  </main>
+</div>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

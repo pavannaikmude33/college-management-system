@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: head('Student Performance')}"></head>
+<body><div class="layout">
+  <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+  <main class="main">
+    <div th:replace="~{fragments/layout :: topbar('Student Performance')}"></div>
+    <div th:replace="~{fragments/layout :: flash}"></div>
+
+    <div class="panel">
+      <form class="toolbar" th:action="@{/faculty/performance}" method="get">
+        <select name="subjectId"><option value="">All subjects</option>
+          <option th:each="s : ${subjects}" th:value="${s.id}" th:text="${s.name}" th:selected="${subjectId == s.id}"></option></select>
+        <button class="btn secondary" type="submit">Filter</button></form>
+      <div class="table-wrap"><table><thead><tr><th>Student</th><th>Examination</th><th>Subject</th><th>Marks</th><th>Grade</th></tr></thead>
+      <tbody><tr th:each="r : ${results}"><td th:text="${r.student.fullName}"></td><td th:text="${r.examination.name}"></td>
+      <td th:text="${r.subject.name}"></td><td th:text="${r.marksObtained} + ' / ' + ${r.examination.maxMarks}"></td>
+      <td><span class="badge" th:text="${r.grade}"></span></td></tr></tbody></table></div>
+      <p th:if="${#lists.isEmpty(results)}">No results yet. Upload marks first.</p></div>
+
+  </main></div>
+<script th:src="@{/js/app.js}"></script>
+</body></html>

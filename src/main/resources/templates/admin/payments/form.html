@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: head('Record Fee Payment')}"></head>
+<body>
+<div class="layout">
+  <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+  <main class="main">
+    <div th:replace="~{fragments/layout :: topbar('Record Fee Payment')}"></div>
+    <div th:replace="~{fragments/layout :: flash}"></div>
+
+    <div class="panel">
+      <form th:object="${payment}" th:action="@{/admin/fee-payments/save}" method="post">
+        <input type="hidden" th:field="*{id}">
+        <div class="row">
+<div class="field"><label>Student</label><select th:field="*{student.id}">
+      <option th:each="o : ${students}" th:value="${o.id}" th:text="${o.fullName}"></option></select>
+      <div class="err" th:if="${#fields.hasErrors('student.id')}" th:errors="*{student.id}"></div></div><div class="field"><label>Fee Structure</label><select th:field="*{fee.id}">
+       <option th:each="f : ${fees}" th:value="${f.id}" th:text="${f.course.name} + ' - Sem ' + ${f.semester} + ' - ₹' + ${f.amount}"></option></select></div><div class="field"><label>Amount Paid (₹)</label><input type="number" th:field="*{amountPaid}" step="0.01">
+      <div class="err" th:if="${#fields.hasErrors('amountPaid')}" th:errors="*{amountPaid}"></div></div><div class="field"><label>Payment Date</label><input type="date" th:field="*{paymentDate}" >
+      <div class="err" th:if="${#fields.hasErrors('paymentDate')}" th:errors="*{paymentDate}"></div></div><div class="field"><label>Payment Mode (Cash/UPI/Card/NetBanking)</label><input type="text" th:field="*{paymentMode}" >
+      <div class="err" th:if="${#fields.hasErrors('paymentMode')}" th:errors="*{paymentMode}"></div></div><div class="field"><label>Transaction Reference</label><input type="text" th:field="*{transactionRef}" >
+      <div class="err" th:if="${#fields.hasErrors('transactionRef')}" th:errors="*{transactionRef}"></div></div><div class="field"><label>Status</label><input type="text" th:field="*{status}" >
+      <div class="err" th:if="${#fields.hasErrors('status')}" th:errors="*{status}"></div></div>
+        </div>
+        <button class="btn" type="submit">Save</button>
+        <a class="btn secondary" th:href="@{/admin/fee-payments}">Cancel</a>
+      </form>
+    </div>
+  </main>
+</div>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>
